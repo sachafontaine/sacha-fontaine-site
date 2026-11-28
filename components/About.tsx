@@ -18,10 +18,14 @@ export default function About() {
           <div className="mb-6 flex h-10 w-10 items-center justify-center rounded-full bg-neutral-800 text-white">
             <UserRound size={20} strokeWidth={1.5} />
           </div>
-          <h3 className="mb-2 text-xl font-medium tracking-tight text-white">
+          <h3 className="mb-4 text-xl font-medium tracking-tight text-white">
             {t("about.title")}
           </h3>
-          <p className="text-sm leading-relaxed">{t("hero.description2")}</p>
+          <div className="space-y-4">
+            <p className="text-sm leading-relaxed text-neutral-400">{t("about.p1")}</p>
+            <p className="text-sm leading-relaxed text-neutral-500">{t("about.p2")}</p>
+            <p className="text-sm leading-relaxed text-neutral-500">{t("about.p3")}</p>
+          </div>
         </div>
       </motion.div>
 

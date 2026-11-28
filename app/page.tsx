@@ -3,7 +3,7 @@ import Hero from "@/components/Hero";
 import About from "@/components/About";
 import Experiences from "@/components/Experiences";
 import Projects from "@/components/Projects";
-import Hobbies from "@/components/Hobbies";
+import Outdoor from "@/components/Outdoor";
 import Contact from "@/components/Contact";
 
 export default function Home() {
@@ -29,7 +29,7 @@ export default function Home() {
             <About />
             <Experiences />
             <Projects />
-            <Hobbies />
+            <Outdoor />
           </div>
         </section>
       </main>

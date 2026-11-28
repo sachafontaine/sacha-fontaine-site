@@ -6,7 +6,7 @@ import { useLanguage } from "@/contexts/LanguageContext";
 const links = [
   { href: "#experience", key: "nav.experiences" },
   { href: "#projects", key: "nav.projects" },
-  { href: "#hobbies", key: "nav.hobbies" },
+  { href: "#outdoor", key: "nav.hobbies" },
 ];
 
 export default function TopNav() {

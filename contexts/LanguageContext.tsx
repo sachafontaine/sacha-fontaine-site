@@ -19,7 +19,7 @@ const translations = {
     "nav.home": "Accueil",
     "nav.experiences": "Expériences",
     "nav.projects": "Projets",
-    "nav.hobbies": "À côté",
+    "nav.hobbies": "Annecy",
     "nav.contact": "Contact",
     "nav.contactMe": "Me contacter",
     "nav.toggleTheme": "Passer en mode clair",
@@ -27,12 +27,16 @@ const translations = {
     
     // Hero
     "hero.subtitle": "Product Builder · AI Product Manager @ Qwant",
-    "hero.description1": "Je conçois et lance des produits digitaux concrets. Création de sites et d’applications, lancement de produits digitaux, outils sur-mesure et automatisations.",
+    "hero.description1": "Product builder, à Annecy. Je passe mes journées à construire des produits, et une bonne partie du reste à courir en montagne.",
+    "hero.photoAlt": "Portrait de Sacha Fontaine",
     "hero.description2": "Product builder depuis plus de 5 ans, autonome et curieux, je m’implique sur l’ensemble du cycle produit : de l’idée à la mise en production, avec une approche pragmatique et orientée utilisateurs.",
-    "hero.available": "Travaillons ensemble",
-    "hero.seeProjects": "Voir mes projets",
-    "hero.contactMe": "Me contacter",
-    "about.title": "À propos",
+    "hero.available": "On discute ?",
+    "hero.seeProjects": "Ce que je construis",
+    "hero.contactMe": "Écrivez-moi",
+    "about.title": "Qui je suis",
+    "about.p1": "J’ai commencé à construire des produits web avant mes études, j’ai continué pendant, et je n’ai jamais vraiment arrêté. Une trentaine de projets plus tard — MVP SaaS, applications, outils internes —, c’est toujours la même chose qui me plaît : prendre un besoin encore flou et le transformer en quelque chose qui tourne vraiment, en production.",
+    "about.p2": "Aujourd’hui je suis AI Product Manager chez Qwant, sur les expériences de recherche augmentées par l’IA. Un moteur européen, avec des contraintes fortes de vie privée et de sobriété technique — le même métier qu’en freelance, à une autre échelle.",
+    "about.p3": "Entre les deux, j’ai passé deux ans et demi chez PayFit à faire le grand écart entre le product management et le code, et j’ai cofondé une marque de maillots de bain. J’y ai appris le produit par l’autre bout : le stock, les retours, la logistique.",
     "about.years": "Ans d’expérience",
     "about.location": "Annecy, France",
     
@@ -70,11 +74,11 @@ const translations = {
     "projects.search.point1": "Coach de course propulsé par l’IA.",
     "projects.search.point2": "Le plan s’adapte : charge, progression et récupération, semaine après semaine.",
     "projects.search.point3": "Vision long terme, à la croisée du produit, de la data, de l’IA et des sports d’endurance.",
-    "projects.dashboard.name": "Freelance — Product & Web Tools",
+    "projects.dashboard.name": "Freelance — SaaS & MVP",
     "projects.dashboard.type": "Freelance",
-    "projects.dashboard.point1": "Création rapide d’outils web sur-mesure pour les petites entreprises.",
-    "projects.dashboard.point2": "Sites web, applications, lancement de produits et MVP.",
-    "projects.dashboard.point3": "Marketing, automatisation et e-commerce selon les besoins.",
+    "projects.dashboard.point1": "Construction de MVP SaaS, de l’idée à la mise en production.",
+    "projects.dashboard.point2": "Applications web, outils internes et automatisations.",
+    "projects.dashboard.point3": "Du projet d’un week-end à la mission qui dure des mois.",
     
     // Project details
     "projects.detail.client": "Client",
@@ -94,8 +98,8 @@ const translations = {
     "projects.dashboard.client": "Clients",
     "projects.dashboard.company": "Freelance",
     "projects.dashboard.year": "2019 — Maintenant",
-    "projects.dashboard.description": "J’aide les petites entreprises à créer rapidement des outils web sur-mesure : développement de sites web, applications, MVP et automatisations, avec un focus sur la valeur livrée.",
-    "projects.dashboard.cta": "Discuter d’un projet",
+    "projects.dashboard.description": "Depuis 2019, j’accompagne des startups et des petites structures sur la construction de leur produit : MVP SaaS, applications web, outils internes. Une trentaine de projets, menés de l’idée à la mise en production.",
+    "projects.dashboard.cta": "En discuter",
 
     "projects.chatbot.client": "Startup SaaS",
     "projects.chatbot.company": "Startup SaaS",
@@ -138,16 +142,14 @@ const translations = {
     "demo.d.sat": "Sam",
     "demo.d.sun": "Dim",
 
-    // Hobbies
-    "hobbies.title": "Au-delà du travail",
-    "hobbies.running.title": "Running, trail & outdoor",
-    "hobbies.running.desc": "Trail, ultra-trail et marathon, au club d’Annecy Athlétisme, à l’entraînement quotidiennement. Ces disciplines influencent directement ma manière de construire des produits : progression dans le temps, méthode, constance et vision long terme.",
-    "hobbies.ai.title": "Entrepreneuriat",
-    "hobbies.ai.desc": "Co-fondateur de Mouiller le maillot, une marque de maillots de bain née d’un besoin concret : lancée en crowdfunding, 100 k€ de chiffre d’affaires depuis le lancement, en direct et chez des revendeurs partenaires. Un terrain d’apprentissage réel autour du produit, du marketing et de l’exécution.",
+    // Annecy et le dehors
+    "outdoor.title": "Annecy, et le dehors",
+    "outdoor.p1": "Je vis à Annecy, entre le lac et la montagne. C’est le genre d’endroit où le terrain de jeu commence au bout de la rue, et c’est en bonne partie pour ça que j’y suis.",
+    "outdoor.p2": "Trail, ultra-trail et marathon, au club d’Annecy Athlétisme, à l’entraînement quotidiennement. Ces disciplines influencent directement ma manière de construire des produits : progression dans le temps, méthode, constance, et une vision qui se compte en saisons plutôt qu’en sprints.",
     
     // Contact
-    "contact.title": "Travaillons ensemble",
-    "contact.description": "Un projet, une idée ou un besoin produit / tech ? Parlons-en.",
+    "contact.title": "On discute ?",
+    "contact.description": "Une question, une idée, ou juste envie d’échanger sur le produit, l’IA ou la course à pied ? Ma boîte mail est ouverte.",
     "contact.formTitle": "Formulaire de contact",
     "contact.name": "Nom complet",
     "contact.namePlaceholder": "Votre nom complet",
@@ -168,7 +170,7 @@ const translations = {
     "nav.home": "Home",
     "nav.experiences": "Experiences",
     "nav.projects": "Projects",
-    "nav.hobbies": "Hobbies",
+    "nav.hobbies": "Annecy",
     "nav.contact": "Contact",
     "nav.contactMe": "Contact me",
     "nav.toggleTheme": "Switch to light mode",
@@ -176,12 +178,16 @@ const translations = {
     
     // Hero
     "hero.subtitle": "Product Builder · AI Product Manager @ Qwant",
-    "hero.description1": "I design and launch concrete digital products. Website and application creation, digital product launches, custom tools and automations.",
+    "hero.description1": "Product builder, based in Annecy. I spend my days building products, and a good part of the rest running in the mountains.",
+    "hero.photoAlt": "Portrait of Sacha Fontaine",
     "hero.description2": "With over 5 years of experience as a product builder, autonomous and curious, I’m involved across the entire product lifecycle: from idea to production, with a pragmatic and user-focused approach.",
-    "hero.available": "Let’s work together",
-    "hero.seeProjects": "View my projects",
-    "hero.contactMe": "Contact me",
-    "about.title": "About",
+    "hero.available": "Let’s chat",
+    "hero.seeProjects": "What I build",
+    "hero.contactMe": "Say hi",
+    "about.title": "Who I am",
+    "about.p1": "I started building web products before my studies, kept going through them, and never really stopped. Thirty-odd projects later — SaaS MVPs, apps, internal tools — the part I like is still the same: taking a need that is still fuzzy and turning it into something that actually runs, in production.",
+    "about.p2": "Today I am an AI Product Manager at Qwant, working on AI-augmented search experiences. A European engine, with hard constraints around privacy and technical efficiency — the same job as freelancing, at another scale.",
+    "about.p3": "In between, I spent two and a half years at PayFit straddling product management and code, and co-founded a swimwear brand. That taught me product from the other end: stock, returns, logistics.",
     "about.years": "Years exp.",
     "about.location": "Annecy, France",
     
@@ -219,11 +225,11 @@ const translations = {
     "projects.search.point1": "AI-powered running coach.",
     "projects.search.point2": "The plan adapts: load, progression and recovery, week after week.",
     "projects.search.point3": "Long-term approach at the intersection of product, data, AI and endurance sports.",
-    "projects.dashboard.name": "Freelance — Product & Web Tools",
+    "projects.dashboard.name": "Freelance — SaaS & MVPs",
     "projects.dashboard.type": "Client work",
-    "projects.dashboard.point1": "Helping small businesses build custom web tools, fast.",
-    "projects.dashboard.point2": "Website development, apps, product launches and MVPs.",
-    "projects.dashboard.point3": "Marketing, automation and e-commerce when needed.",
+    "projects.dashboard.point1": "Building SaaS MVPs, from idea to production.",
+    "projects.dashboard.point2": "Web applications, internal tools and automations.",
+    "projects.dashboard.point3": "From a weekend project to a mission that runs for months.",
     
     // Project details
     "projects.detail.client": "Client",
@@ -243,8 +249,8 @@ const translations = {
     "projects.dashboard.client": "Clients",
     "projects.dashboard.company": "Freelance",
     "projects.dashboard.year": "2019 – Present",
-    "projects.dashboard.description": "I help small businesses build custom web tools, fast: websites, applications, MVPs and automations, with a focus on delivered value.",
-    "projects.dashboard.cta": "Discuss a project",
+    "projects.dashboard.description": "Since 2019, I have helped startups and small teams build their product: SaaS MVPs, web applications, internal tools. Thirty-odd projects, taken from idea to production.",
+    "projects.dashboard.cta": "Ask me about it",
     
     "projects.chatbot.client": "SaaS Startup",
     "projects.chatbot.company": "SaaS Startup",
@@ -287,16 +293,14 @@ const translations = {
     "demo.d.sat": "Sat",
     "demo.d.sun": "Sun",
 
-    // Hobbies
-    "hobbies.title": "Beyond work",
-    "hobbies.running.title": "Running, trail & outdoor",
-    "hobbies.running.desc": "Trail, ultra-trail and marathon, with Annecy Athlétisme, training daily. These disciplines directly influence how I build products: long-term progress, method, consistency, and vision.",
-    "hobbies.ai.title": "Entrepreneurship",
-    "hobbies.ai.desc": "Co-founder of Mouiller le maillot, a swimwear brand born from a concrete need: launched through crowdfunding, €100k in revenue since launch, sold direct and through partner retailers. A real-world playground for product, marketing and execution.",
+    // Annecy and the outdoors
+    "outdoor.title": "Annecy, and the outdoors",
+    "outdoor.p1": "I live in Annecy, between the lake and the mountains. It is the kind of place where the playground starts at the end of the street, and that is a good part of why I am here.",
+    "outdoor.p2": "Trail, ultra-trail and marathon, with Annecy Athlétisme, training daily. These disciplines directly influence how I build products: long-term progress, method, consistency, and a horizon counted in seasons rather than sprints.",
     
     // Contact
-    "contact.title": "Let's work together",
-    "contact.description": "Have a project, an idea or a product / tech need? Let’s talk.",
+    "contact.title": "Let’s chat",
+    "contact.description": "A question, an idea, or just want to talk about product, AI or running? My inbox is open.",
     "contact.formTitle": "Contact form",
     "contact.name": "Full name",
     "contact.namePlaceholder": "Your full name",
