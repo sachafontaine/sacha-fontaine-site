@@ -21,16 +21,6 @@ function getExperiences(t: (key: string) => string): Experience[] {
       points: [t("exp.qwant.point1"), t("exp.qwant.point2"), t("exp.qwant.point3")],
     },
     {
-      title: t("exp.freelance.title"),
-      organization: t("exp.freelance.org"),
-      period: t("exp.freelance.period"),
-      points: [
-        t("exp.freelance.point1"),
-        t("exp.freelance.point2"),
-        t("exp.freelance.point3"),
-      ],
-    },
-    {
       title: t("exp.startup.title"),
       organization: t("exp.startup.org"),
       period: t("exp.startup.period"),
@@ -38,6 +28,16 @@ function getExperiences(t: (key: string) => string): Experience[] {
         t("exp.startup.point1"),
         t("exp.startup.point2"),
         t("exp.startup.point3"),
+      ],
+    },
+    {
+      title: t("exp.freelance.title"),
+      organization: t("exp.freelance.org"),
+      period: t("exp.freelance.period"),
+      points: [
+        t("exp.freelance.point1"),
+        t("exp.freelance.point2"),
+        t("exp.freelance.point3"),
       ],
     },
     {

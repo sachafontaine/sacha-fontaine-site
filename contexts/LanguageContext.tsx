@@ -50,7 +50,7 @@ const translations = {
     "exp.qwant.point3": "Lancement des AI overviews, du Chat IA et de l’AI Search API.",
     "exp.freelance.title": "Freelance Product Builder",
     "exp.freelance.org": "30+ clients",
-    "exp.freelance.period": "Depuis 2019",
+    "exp.freelance.period": "2019 — 2024",
     "exp.freelance.point1": "Accompagnement d’entreprises dans la création et l’évolution de produits digitaux.",
     "exp.freelance.point2": "Applications web, MVP SaaS, outils internes, automatisations et expériences IA.",
     "exp.freelance.point3": "Du projet ponctuel à la mission longue, livré vite.",
@@ -144,6 +144,7 @@ const translations = {
 
     // Annecy et le dehors
     "outdoor.title": "Annecy, et le dehors",
+    "outdoor.photoAlt": "Le lac d’Annecy et les montagnes qui l’entourent",
     "outdoor.p1": "Je vis à Annecy, entre le lac et la montagne. C’est le genre d’endroit où le terrain de jeu commence au bout de la rue, et c’est en bonne partie pour ça que j’y suis.",
     "outdoor.p2": "Trail, ultra-trail et marathon, au club d’Annecy Athlétisme, à l’entraînement quotidiennement. Ces disciplines influencent directement ma manière de construire des produits : progression dans le temps, méthode, constance, et une vision qui se compte en saisons plutôt qu’en sprints.",
     
@@ -201,7 +202,7 @@ const translations = {
     "exp.qwant.point3": "Shipped AI overviews, AI Chat and the AI Search API.",
     "exp.freelance.title": "Freelance Product Builder",
     "exp.freelance.org": "30+ clients",
-    "exp.freelance.period": "2019 – Present",
+    "exp.freelance.period": "2019 – 2024",
     "exp.freelance.point1": "Helping companies build and evolve digital products.",
     "exp.freelance.point2": "Web applications, SaaS MVPs, internal tools, automations and AI-powered experiences.",
     "exp.freelance.point3": "From one-off projects to ongoing missions, shipped fast.",
@@ -295,6 +296,7 @@ const translations = {
 
     // Annecy and the outdoors
     "outdoor.title": "Annecy, and the outdoors",
+    "outdoor.photoAlt": "Lake Annecy and the mountains around it",
     "outdoor.p1": "I live in Annecy, between the lake and the mountains. It is the kind of place where the playground starts at the end of the street, and that is a good part of why I am here.",
     "outdoor.p2": "Trail, ultra-trail and marathon, with Annecy Athlétisme, training daily. These disciplines directly influence how I build products: long-term progress, method, consistency, and a horizon counted in seasons rather than sprints.",
     
