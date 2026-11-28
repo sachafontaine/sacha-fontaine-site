@@ -12,14 +12,22 @@ import { Providers } from "@/components/Providers";
  */
 
 export const metadata: Metadata = {
+  /*
+   * Sans cette base, Next résout og:image en URL relative à localhost : les
+   * aperçus de lien (LinkedIn, Slack, iMessage) ne trouvent alors aucune image.
+   */
+  metadataBase: new URL("https://www.sachafontaine.fr"),
   title: "Sacha Fontaine | Product Builder",
   description:
     "Product builder, AI enthusiast, passionné par le développement de produits digitaux et le sport.",
   openGraph: {
     title: "Sacha Fontaine | Product Builder",
     description:
-      "Product builder, AI enthusiast, passionné par le développement de produits digitaux et le sport.",
+      "Product builder based in Annecy. What I build, how I work, and the running that shapes both.",
     type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
   },
 };
 
@@ -29,7 +37,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr">
+    <html lang="en">
       <body className={`${GeistSans.className} flex min-h-screen flex-col overflow-x-hidden`}>
         <Providers>{children}</Providers>
       </body>
