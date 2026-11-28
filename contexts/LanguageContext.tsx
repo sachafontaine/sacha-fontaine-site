@@ -321,6 +321,12 @@ const translations = {
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [language, setLanguageState] = useState<Language>("en");
 
+  // L'attribut lang de <html> suit la langue choisie : sans ça, un lecteur
+  // d'écran prononcerait le français avec la phonétique anglaise.
+  useEffect(() => {
+    document.documentElement.lang = language;
+  }, [language]);
+
   useEffect(() => {
     // Vérifier si l'utilisateur a déjà fait un choix manuel
     const savedLanguage = localStorage.getItem("language") as Language;
