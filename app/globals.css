@@ -95,3 +95,76 @@
     scroll-behavior: auto;
   }
 }
+
+/*
+ * Les gestes de la démo Pacemate, en CSS seul.
+ *
+ * Ils sont déclarés DANS la requête `prefers-reduced-motion: no-preference` :
+ * sans animation, l'état par défaut est l'état final — le trait est tracé, les
+ * barres sont à leur longueur, rien n'est décalé. Il n'y a donc aucun état
+ * dégradé à rattraper si le JavaScript ou l'animation ne partent pas.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  /* Un trait qui se dessine. --len porte la longueur du chemin. */
+  .draw {
+    stroke-dasharray: var(--len);
+    stroke-dashoffset: var(--len);
+    animation: draw 1.6s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards;
+  }
+  @keyframes draw {
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  /* Une barre qui pousse depuis la gauche. --i donne le rang. */
+  .grow {
+    transform: scaleX(0);
+    transform-origin: left;
+    animation: grow 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation-delay: calc(var(--i, 0) * 110ms + 300ms);
+  }
+  @keyframes grow {
+    to {
+      transform: scaleX(1);
+    }
+  }
+
+  /* Une ligne qui monte à sa place. --i donne le rang. */
+  .rise {
+    transform: translateY(12px);
+    animation: rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation-delay: calc(var(--i, 0) * 90ms);
+  }
+  @keyframes rise {
+    to {
+      transform: translateY(0);
+    }
+  }
+
+  /* Une ligne de titre qui monte depuis son masque. --i donne le rang. */
+  .line-rise {
+    transform: translateY(0.4em);
+    animation: line-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation-delay: calc(var(--i, 0) * 110ms + 60ms);
+  }
+  @keyframes line-rise {
+    to {
+      transform: translateY(0);
+    }
+  }
+
+  /* Le point qui respire, sur le badge « généré par l'IA ». */
+  .breathe {
+    animation: breathe 2.4s ease-in-out infinite;
+  }
+  @keyframes breathe {
+    0%,
+    100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.5);
+    }
+  }
+}

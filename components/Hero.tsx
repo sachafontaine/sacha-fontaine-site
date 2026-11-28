@@ -1,16 +1,17 @@
 "use client";
 
-import { motion } from "framer-motion";
+import type { CSSProperties } from "react";
 import { useLanguage } from "@/contexts/LanguageContext";
 
 /*
- * Les cinq noms de la pile viennent des étiquettes du projet Pacemate dans la
- * maquette : ce sont les outils annoncés par le site lui-même, pas une liste
- * inventée. Ils sont écrits en toutes lettres plutôt qu'en logos — on ne
- * redessine pas une marque qu'on n'a pas en fichier.
+ * Tout le mouvement du hero est en CSS, pas en JavaScript.
+ *
+ * Les gestes sont déclarés dans `prefers-reduced-motion: no-preference`
+ * (globals.css), donc l'état par défaut — celui que le serveur rend — est
+ * déjà l'état final : titre en place, texte lisible. Rien à rattraper si le
+ * JavaScript tarde, et rien ne bouge si la personne demande moins de
+ * mouvement.
  */
-const stack = ["Next.js", "Vercel", "Supabase", "TypeScript", "OpenAI"];
-
 export default function Hero() {
   const { t } = useLanguage();
 
@@ -19,47 +20,47 @@ export default function Hero() {
       id="top"
       className="relative z-10 mx-auto flex max-w-7xl flex-col items-center px-6 pb-20 pt-36 text-center"
     >
-      <motion.span
-        initial={{ y: 10 }}
-        animate={{ y: 0 }}
-        transition={{ duration: 0.5 }}
-        className="mb-8 inline-flex items-center gap-2 rounded-full border border-indigo-500/20 bg-indigo-500/10 px-3 py-1 text-[10px] uppercase tracking-widest text-indigo-300"
+      <span
+        className="rise mb-8 inline-flex items-center gap-2 rounded-full border border-indigo-500/20 bg-indigo-500/10 px-3 py-1 text-[10px] uppercase tracking-widest text-indigo-300"
+        style={{ "--i": 0 } as CSSProperties}
       >
+        <span className="breathe h-1.5 w-1.5 rounded-full bg-indigo-400" />
         {t("hero.available")}
-      </motion.span>
+      </span>
 
-      <motion.h1
-        initial={{ y: 16 }}
-        animate={{ y: 0 }}
-        transition={{ duration: 0.6, delay: 0.05 }}
-        className="mb-6 text-5xl font-medium leading-[0.9] tracking-tighter text-white md:text-7xl lg:text-8xl"
-      >
-        Product <br /> <span className="text-gradient">Building.</span>
-      </motion.h1>
+      <h1 className="mb-6 text-5xl font-medium leading-[0.9] tracking-tighter text-white md:text-7xl lg:text-8xl">
+        <span className="block">
+          <span className="line-rise block" style={{ "--i": 0 } as CSSProperties}>
+            Product
+          </span>
+        </span>
+        <span className="block">
+          <span
+            className="line-rise text-gradient block"
+            style={{ "--i": 1 } as CSSProperties}
+          >
+            Building.
+          </span>
+        </span>
+      </h1>
 
-      <motion.p
-        initial={{ y: 16 }}
-        animate={{ y: 0 }}
-        transition={{ duration: 0.6, delay: 0.1 }}
-        className="mb-3 text-lg font-normal text-white md:text-xl"
+      <p
+        className="rise mb-3 text-lg font-normal text-white md:text-xl"
+        style={{ "--i": 3 } as CSSProperties}
       >
         Sacha Fontaine — {t("hero.subtitle")}
-      </motion.p>
+      </p>
 
-      <motion.p
-        initial={{ y: 16 }}
-        animate={{ y: 0 }}
-        transition={{ duration: 0.6, delay: 0.15 }}
-        className="mx-auto mb-10 max-w-xl text-lg font-light leading-relaxed text-neutral-400"
+      <p
+        className="rise mx-auto mb-10 max-w-xl text-lg font-light leading-relaxed text-neutral-400"
+        style={{ "--i": 4 } as CSSProperties}
       >
         {t("hero.description1")}
-      </motion.p>
+      </p>
 
-      <motion.div
-        initial={{ y: 16 }}
-        animate={{ y: 0 }}
-        transition={{ duration: 0.6, delay: 0.2 }}
-        className="flex flex-col items-center gap-4 sm:flex-row"
+      <div
+        className="rise flex flex-col items-center gap-4 sm:flex-row"
+        style={{ "--i": 5 } as CSSProperties}
       >
         {/* Le bouton à bordure tournante, signature de la maquette. */}
         <a href="#contact" className="group relative inline-flex overflow-hidden rounded-full p-[1px]">
@@ -75,36 +76,6 @@ export default function Hero() {
         >
           {t("hero.seeProjects")}
         </a>
-
-        <a
-          href="/sacha_fontaine_cv.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="glass-card rounded-full px-8 py-3 text-sm font-medium text-white transition-colors hover:bg-white/5"
-        >
-          {t("hero.downloadCV")}
-        </a>
-      </motion.div>
-
-      <div className="mx-auto mt-24 w-full max-w-4xl">
-        <div className="relative overflow-hidden border-y border-white/5 bg-neutral-900/10 py-10">
-          <div className="absolute bottom-0 left-0 top-0 z-10 w-24 bg-gradient-to-r from-[#050505] to-transparent" />
-          <div className="absolute inset-y-0 right-0 z-10 w-24 bg-gradient-to-l from-[#050505] to-transparent" />
-
-          <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-4 px-8 md:gap-x-16">
-            {stack.map((name) => (
-              <span
-                key={name}
-                className="text-xs uppercase tracking-widest text-neutral-500 transition-colors hover:text-white"
-              >
-                {name}
-              </span>
-            ))}
-          </div>
-        </div>
-        <p className="mt-4 text-center text-xs uppercase tracking-wide text-neutral-600">
-          {t("hero.stack")}
-        </p>
       </div>
     </section>
   );

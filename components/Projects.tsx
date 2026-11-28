@@ -5,6 +5,7 @@ import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { revealAt } from "@/components/reveal";
+import PacemateDemo from "@/components/visuals/PacemateDemo";
 
 interface Project {
   id: string;
@@ -13,7 +14,7 @@ interface Project {
   points: string[];
   description: string;
   cta: string;
-  image: string;
+  image?: string;
 }
 
 function getProjects(t: (key: string) => string): Project[] {
@@ -29,7 +30,7 @@ function getProjects(t: (key: string) => string): Project[] {
       ],
       description: t("projects.search.description"),
       cta: t("projects.search.cta"),
-      image: "/images/pacemate1.png",
+      // Pas d'image : Pacemate est montré par une démonstration codée.
     },
     {
       id: "dashboard",
@@ -58,54 +59,60 @@ export default function Projects() {
           key={project.id}
           {...revealAt(index)}
           id={index === 0 ? "projects" : undefined}
-          className="glass-card group relative col-span-1 overflow-hidden rounded-3xl p-10 transition-all duration-500 hover:border-white/20 md:col-span-6 lg:col-span-12"
+          className="glass-card group relative col-span-1 overflow-hidden rounded-3xl p-8 transition-all duration-500 hover:border-white/20 md:col-span-6 md:p-10 lg:col-span-12"
         >
-          {/* La capture du projet, à droite, derrière un dégradé qui garde le texte lisible. */}
-          <div className="pointer-events-none absolute inset-y-0 right-0 hidden w-2/5 md:block">
-            <Image
-              src={project.image}
-              alt=""
-              fill
-              sizes="50vw"
-              className="object-cover object-left opacity-25 grayscale transition-all duration-700 group-hover:opacity-50 group-hover:grayscale-0"
-            />
-          </div>
-          <div className="pointer-events-none absolute inset-0 z-10 w-full bg-gradient-to-r from-[#050505] via-[#050505]/95 to-transparent md:w-3/4" />
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,1fr)_auto]">
+            <div className="flex flex-col justify-center">
+              <div className="mb-6">
+                <span className="rounded border border-emerald-400/20 bg-emerald-400/10 px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-emerald-400">
+                  {project.type}
+                </span>
+              </div>
 
-          <div className="relative z-20 flex h-full min-h-[240px] flex-col justify-center">
-            <div className="mb-6">
-              <span className="rounded border border-emerald-400/20 bg-emerald-400/10 px-2 py-1 text-[10px] font-bold uppercase tracking-wider text-emerald-400">
-                {project.type}
-              </span>
+              <h3 className="mb-4 text-3xl font-medium tracking-tight text-white md:text-4xl">
+                {project.name}
+              </h3>
+
+              <p className="mb-6 max-w-xl text-base leading-relaxed text-neutral-400">
+                {project.description}
+              </p>
+
+              <ul className="mb-8 max-w-xl space-y-1.5">
+                {project.points.map((point) => (
+                  <li
+                    key={point}
+                    className="text-sm leading-relaxed text-neutral-500 before:mr-2 before:text-neutral-700 before:content-['—']"
+                  >
+                    {point}
+                  </li>
+                ))}
+              </ul>
+
+              <div>
+                <a
+                  href="#contact"
+                  className="inline-flex items-center gap-2 border-b border-white/30 pb-0.5 text-sm text-white transition-colors hover:border-white"
+                >
+                  {project.cta}
+                  <ArrowUpRight size={16} strokeWidth={1.5} />
+                </a>
+              </div>
             </div>
 
-            <h3 className="mb-4 text-3xl font-medium tracking-tight text-white md:text-4xl">
-              {project.name}
-            </h3>
-
-            <p className="mb-6 max-w-xl text-base leading-relaxed text-neutral-400">
-              {project.description}
-            </p>
-
-            <ul className="mb-8 max-w-xl space-y-1.5">
-              {project.points.map((point) => (
-                <li
-                  key={point}
-                  className="text-sm leading-relaxed text-neutral-500 before:mr-2 before:text-neutral-700 before:content-['—']"
-                >
-                  {point}
-                </li>
-              ))}
-            </ul>
-
-            <div>
-              <a
-                href="#contact"
-                className="inline-flex items-center gap-2 border-b border-white/30 pb-0.5 text-sm text-white transition-colors hover:border-white"
-              >
-                {project.cta}
-                <ArrowUpRight size={16} strokeWidth={1.5} />
-              </a>
+            <div className="flex min-w-0 justify-center lg:justify-end">
+              {project.image ? (
+                <div className="relative aspect-[4/3] w-full max-w-sm overflow-hidden rounded-2xl border border-white/10">
+                  <Image
+                    src={project.image}
+                    alt=""
+                    fill
+                    sizes="(min-width: 1024px) 24rem, 100vw"
+                    className="object-cover opacity-70 grayscale transition-all duration-700 group-hover:opacity-100 group-hover:grayscale-0"
+                  />
+                </div>
+              ) : (
+                <PacemateDemo />
+              )}
             </div>
           </div>
         </motion.article>

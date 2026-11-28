@@ -15,9 +15,6 @@ export const metadata: Metadata = {
   title: "Sacha Fontaine | Product Builder",
   description:
     "Product builder, AI enthusiast, passionné par le développement de produits digitaux et le sport.",
-  icons: {
-    icon: "/images/favicon.png",
-  },
   openGraph: {
     title: "Sacha Fontaine | Product Builder",
     description:
