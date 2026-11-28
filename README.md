@@ -2,15 +2,6 @@
 
 Site one-page personnel créé avec Next.js, TypeScript et Tailwind CSS.
 
-## ⚠️ Ce qui est réellement servi
-
-La page en ligne est la page statique **`public/index.html`** (export aura.build).
-`middleware.ts` la sert à la racine et redirige tout autre chemin vers `/`.
-
-L'application Next.js (`app/page.tsx` + `components/`) est toujours dans le dépôt
-mais **n'est pas atteignable** tant que ce middleware est en place. Pour y
-revenir : supprimer `middleware.ts`.
-
 ## 🚀 Démarrage
 
 1. Installer les dépendances :
@@ -87,18 +78,15 @@ Tous les champs sont requis et un captcha simple (addition) limite le spam. Les 
 
 ## ▲ Déploiement (Vercel)
 
-Rien à configurer côté dépôt : Vercel détecte Next.js et lance `next build`.
-Pas de `vercel.json`, les réglages par défaut sont les bons.
+Le dépôt est relié à Vercel — projet `sacha-fontaine-site` sous
+`sachafontaines-projects`, en ligne sur **www.sachafontaine.fr**. Rien à
+configurer côté dépôt : Vercel détecte Next.js et lance `next build`, et il n'y
+a pas de `vercel.json`.
 
-Pour brancher le dépôt la première fois :
-
-1. [vercel.com](https://vercel.com) → **Add New… → Project** → importer
-   `sachafontaine/sacha-fontaine-site`.
-2. Framework **Next.js**, commande de build et dossier de sortie : laisser tels quels.
-3. Variables d'environnement : **aucune n'est nécessaire** pour la page actuelle.
-   Voir `.env.example` si la route `/api/contact` est remise en service.
-4. Déployer. Ensuite chaque push sur `main` redéploie la production, et chaque
-   branche obtient sa preview.
+- Un push sur `main` redéploie la production.
+- Chaque branche obtient sa preview, protégée par le SSO Vercel.
+- Aucune variable d'environnement n'est nécessaire. Voir `.env.example` si la
+  route `/api/contact` est remise en service.
 
 Vérification locale de ce que Vercel exécutera :
 

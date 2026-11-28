@@ -1,153 +1,98 @@
 "use client";
 
-import { motion } from "framer-motion";
-import { useLanguage } from "@/contexts/LanguageContext";
+import type { CSSProperties } from "react";
 import Image from "next/image";
+import { useLanguage } from "@/contexts/LanguageContext";
 
+/*
+ * Tout le mouvement du hero est en CSS, pas en JavaScript.
+ *
+ * Les gestes sont déclarés dans `prefers-reduced-motion: no-preference`
+ * (globals.css), donc l'état par défaut — celui que le serveur rend — est
+ * déjà l'état final : photo, titre et texte en place. Rien à rattraper si le
+ * JavaScript tarde, et rien ne bouge si la personne demande moins de
+ * mouvement.
+ */
 export default function Hero() {
   const { t } = useLanguage();
 
-  const tags = [
-    "Product Builder",
-    "IA & LLM",
-    "No-code / low-code",
-    "Sites web & apps",
-    "Automation",
-  ];
-
-  const scrollToSection = (id: string) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  };
-
   return (
-    <section id="hero" className="pt-24 pb-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-4xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="dark:bg-gray-900/50 bg-white/80 backdrop-blur-sm rounded-2xl p-6 sm:p-8 lg:p-12 dark:border-gray-800/50 border-gray-200/50 shadow-2xl transition-colors duration-200"
+    <section
+      id="top"
+      className="relative z-10 mx-auto flex max-w-7xl flex-col items-center px-6 pb-20 pt-32 text-center"
+    >
+      <span
+        className="rise relative mb-8 block"
+        style={{ "--i": 0 } as CSSProperties}
+      >
+        <span className="absolute inset-0 -z-10 rounded-full bg-indigo-500/20 blur-2xl" />
+        <Image
+          src="/images/sacha.jpg"
+          alt={t("hero.photoAlt")}
+          width={128}
+          height={128}
+          priority
+          className="h-24 w-24 rounded-full border border-white/10 object-cover shadow-2xl shadow-black/60 md:h-32 md:w-32"
+        />
+      </span>
+
+      <span
+        className="rise mb-8 inline-flex items-center gap-2 rounded-full border border-indigo-500/20 bg-indigo-500/10 px-3 py-1 text-[10px] uppercase tracking-widest text-indigo-300"
+        style={{ "--i": 1 } as CSSProperties}
+      >
+        <span className="breathe h-1.5 w-1.5 rounded-full bg-indigo-400" />
+        {t("hero.available")}
+      </span>
+
+      <h1 className="mb-6 text-5xl font-medium leading-[0.9] tracking-tighter text-white md:text-7xl lg:text-8xl">
+        <span className="block">
+          <span className="line-rise block" style={{ "--i": 0 } as CSSProperties}>
+            Sacha
+          </span>
+        </span>
+        <span className="block">
+          <span
+            className="line-rise text-gradient block"
+            style={{ "--i": 1 } as CSSProperties}
+          >
+            Fontaine.
+          </span>
+        </span>
+      </h1>
+
+      <p
+        className="rise mb-3 text-lg font-normal text-white md:text-xl"
+        style={{ "--i": 3 } as CSSProperties}
+      >
+        {t("hero.subtitle")}
+      </p>
+
+      <p
+        className="rise mx-auto mb-10 max-w-xl text-lg font-light leading-relaxed text-neutral-400"
+        style={{ "--i": 4 } as CSSProperties}
+      >
+        {t("hero.description1")}
+      </p>
+
+      <div
+        className="rise flex flex-col items-center gap-4 sm:flex-row"
+        style={{ "--i": 5 } as CSSProperties}
+      >
+        {/* Le bouton à bordure tournante, signature de la maquette. */}
+        <a href="#contact" className="group relative inline-flex overflow-hidden rounded-full p-[1px]">
+          <span className="animate-spin-slow absolute inset-[-1000%] bg-[conic-gradient(from_90deg_at_50%_50%,#050505_0%,#ffffff_50%,#050505_100%)]" />
+          <span className="inline-flex h-full w-full cursor-pointer items-center justify-center rounded-full bg-[#050505] px-8 py-3 text-sm font-medium text-white backdrop-blur-3xl transition-colors group-hover:bg-[#0a0a0a]">
+            {t("hero.contactMe")}
+          </span>
+        </a>
+
+        <a
+          href="#projects"
+          className="glass-card rounded-full px-8 py-3 text-sm font-medium text-white transition-colors hover:bg-white/5"
         >
-          <div className="flex flex-col lg:flex-row gap-8 items-center lg:items-start">
-            <div className="flex-1 space-y-6">
-              <div>
-                <motion.h1
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.2 }}
-                  className="text-4xl sm:text-5xl lg:text-6xl font-bold dark:text-white text-gray-900 mb-2"
-                >
-                  Sacha Fontaine
-                </motion.h1>
-                <motion.p
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.3 }}
-                  className="text-xl sm:text-2xl dark:text-gray-300 text-gray-700 font-medium mb-4"
-                >
-                  {t("hero.subtitle")}
-                </motion.p>
-              </div>
-
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.4 }}
-                className="space-y-3 dark:text-gray-300 text-gray-700 leading-relaxed"
-              >
-                <p>{t("hero.description1")}</p>
-                <p>{t("hero.description2")}</p>
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.5 }}
-                className="flex items-center gap-2"
-              >
-                <span className="px-3 py-1 rounded-full bg-green-500/20 text-green-400 text-sm font-medium border border-green-500/30">
-                  {t("hero.available")}
-                </span>
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.6 }}
-                className="flex flex-wrap gap-2"
-              >
-                {tags.map((tag, index) => (
-                  <span
-                    key={tag}
-                    className="px-3 py-1 rounded-full dark:bg-gray-800/50 bg-gray-100 dark:text-gray-300 text-gray-700 text-sm dark:border-gray-700/50 border-gray-300/50"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </motion.div>
-
-              <motion.div
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.7 }}
-                className="flex flex-col sm:flex-row gap-4 pt-4"
-              >
-                <button
-                  onClick={() => scrollToSection("projects")}
-                  className="px-6 py-3 rounded-lg dark:bg-gray-800 bg-gray-900 dark:text-white text-white font-medium transition-all duration-200 hover:scale-105"
-                >
-                  {t("hero.seeProjects")}
-                </button>
-                <button
-                  onClick={() => scrollToSection("contact")}
-                  className="px-6 py-3 rounded-lg dark:bg-gray-800/50 bg-gray-100 dark:hover:bg-gray-700/50 hover:bg-gray-200 dark:text-white text-gray-900 font-medium dark:border-gray-700/50 border-gray-300/50 transition-all duration-200 hover:scale-105"
-                >
-                  {t("hero.contactMe")}
-                </button>
-                <a
-                  href="/sacha_fontaine_cv.pdf"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-6 py-3 rounded-lg dark:bg-gray-800/50 bg-gray-100 dark:hover:bg-gray-700/50 hover:bg-gray-200 dark:text-white text-gray-900 font-medium dark:border-gray-700/50 border-gray-300/50 transition-all duration-200 hover:scale-105 text-center"
-                >
-                  {t("hero.downloadCV")}
-                </a>
-              </motion.div>
-            </div>
-
-            <motion.div
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.5, type: "spring" }}
-              className="relative"
-            >
-              <motion.div
-                animate={{
-                  y: [0, -10, 0],
-                }}
-                transition={{
-                  duration: 3,
-                  repeat: Infinity,
-                  ease: "easeInOut",
-                }}
-                className="w-32 h-32 sm:w-40 sm:h-40 rounded-full overflow-hidden shadow-2xl dark:border-4 border-4 dark:border-gray-800 border-gray-200 relative"
-              >
-                <Image
-                  src="/images/profile.jpg"
-                  alt="Sacha Fontaine"
-                  fill
-                  className="object-cover"
-                  priority
-                />
-              </motion.div>
-            </motion.div>
-          </div>
-        </motion.div>
+          {t("hero.seeProjects")}
+        </a>
       </div>
     </section>
   );
 }
-

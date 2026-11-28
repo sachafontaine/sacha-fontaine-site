@@ -1,19 +1,22 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { GeistSans } from "geist/font/sans";
 import "./globals.css";
-import { ThemeWrapper } from "@/components/ThemeWrapper";
+import { Providers } from "@/components/Providers";
 
-const inter = Inter({ subsets: ["latin"] });
+/*
+ * La maquette aura.build pose `font-['Geist']` sur le corps de page, et
+ * chargeait 22 feuilles Google dont 21 n'étaient jamais utilisées. On ne garde
+ * que Geist, par le paquet officiel de Vercel : la police est auto-hébergée,
+ * donc aucune requête vers Google au chargement. `next/font/google` ne la
+ * connaît pas sur Next 14.
+ */
 
 export const metadata: Metadata = {
-  title: "Sacha Fontaine - Product Builder & Entrepreneur",
+  title: "Sacha Fontaine | Product Builder",
   description:
     "Product builder, AI enthusiast, passionné par le développement de produits digitaux et le sport.",
-  icons: {
-    icon: "/images/favicon.png",
-  },
   openGraph: {
-    title: "Sacha Fontaine - Product Builder et Entrepreneur",
+    title: "Sacha Fontaine | Product Builder",
     description:
       "Product builder, AI enthusiast, passionné par le développement de produits digitaux et le sport.",
     type: "website",
@@ -26,11 +29,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr" className="dark">
-      <body className={inter.className}>
-        <ThemeWrapper>{children}</ThemeWrapper>
+    <html lang="fr">
+      <body className={`${GeistSans.className} flex min-h-screen flex-col overflow-x-hidden`}>
+        <Providers>{children}</Providers>
       </body>
     </html>
   );
 }
-
