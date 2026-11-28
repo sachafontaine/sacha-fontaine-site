@@ -1,9 +1,9 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useInView } from "framer-motion";
-import { useRef } from "react";
+import { Briefcase } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { reveal } from "@/components/reveal";
 
 interface Experience {
   title: string;
@@ -18,11 +18,7 @@ function getExperiences(t: (key: string) => string): Experience[] {
       title: t("exp.qwant.title"),
       organization: t("exp.qwant.org"),
       period: t("exp.qwant.period"),
-      points: [
-        t("exp.qwant.point1"),
-        t("exp.qwant.point2"),
-        t("exp.qwant.point3"),
-      ],
+      points: [t("exp.qwant.point1"), t("exp.qwant.point2"), t("exp.qwant.point3")],
     },
     {
       title: t("exp.freelance.title"),
@@ -48,55 +44,9 @@ function getExperiences(t: (key: string) => string): Experience[] {
       title: t("exp.media.title"),
       organization: t("exp.media.org"),
       period: t("exp.media.period"),
-      points: [
-        t("exp.media.point1"),
-        t("exp.media.point2"),
-        t("exp.media.point3"),
-      ],
+      points: [t("exp.media.point1"), t("exp.media.point2"), t("exp.media.point3")],
     },
   ];
-}
-
-function ExperienceItem({
-  experience,
-  index,
-}: {
-  experience: Experience;
-  index: number;
-}) {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
-
-  return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 30 }}
-      animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-      transition={{ duration: 0.5, delay: index * 0.1 }}
-      className="relative pl-8 pb-8 last:pb-0 dark:border-gray-800 border-gray-300 border-l-2"
-    >
-      <div className="absolute -left-2 top-0 w-4 h-4 rounded-full dark:bg-gray-500 bg-gray-400 dark:border-2 border-2 dark:border-gray-900 border-white"></div>
-      <div className="space-y-2">
-        <div>
-          <h3 className="text-xl font-semibold dark:text-white text-gray-900">
-            {experience.title}
-          </h3>
-          <p className="dark:text-gray-300 text-gray-700 font-medium">
-            {experience.organization}
-          </p>
-          <p className="text-sm dark:text-gray-400 text-gray-600">{experience.period}</p>
-        </div>
-        <ul className="space-y-1 dark:text-gray-300 text-gray-700">
-          {experience.points.map((point, i) => (
-            <li key={i} className="flex items-start gap-2">
-              <span className="dark:text-gray-400 text-gray-500 mt-1">•</span>
-              <span>{point}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </motion.div>
-  );
 }
 
 export default function Experiences() {
@@ -104,34 +54,55 @@ export default function Experiences() {
   const experiences = getExperiences(t);
 
   return (
-    <section id="experiences" className="py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-4xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="dark:bg-gray-900/50 bg-white/80 backdrop-blur-sm rounded-2xl p-6 sm:p-8 lg:p-12 dark:border-gray-800/50 border-gray-200/50 shadow-2xl transition-colors duration-200"
-        >
-          <div className="mb-8">
-            <div className="flex items-center gap-2 mb-2">
-              <span className="w-1.5 h-1.5 rounded-full dark:bg-gray-500 bg-gray-400"></span>
-              <span className="text-sm dark:text-gray-400 text-gray-600 uppercase tracking-wide">
-                {t("exp.title")}
-              </span>
-            </div>
-            <h2 className="text-3xl sm:text-4xl font-bold dark:text-white text-gray-900">
-              {t("exp.title")}
-            </h2>
-          </div>
-          <div className="space-y-0">
-            {experiences.map((exp, index) => (
-              <ExperienceItem key={index} experience={exp} index={index} />
-            ))}
-          </div>
-        </motion.div>
+    <motion.div
+      {...reveal}
+      id="experience"
+      className="glass-card col-span-1 rounded-3xl p-8 transition-all duration-500 hover:border-white/20 md:col-span-6 lg:col-span-12"
+    >
+      <div className="mb-10 flex items-center gap-3">
+        <Briefcase size={20} strokeWidth={1.5} className="text-white" />
+        <h3 className="text-lg font-medium tracking-tight text-white">{t("exp.title")}</h3>
       </div>
-    </section>
+
+      <div className="relative">
+        {/* Le filet horizontal, derrière les repères, sur grand écran. */}
+        <div className="absolute left-0 top-[9px] z-0 hidden h-px w-full bg-neutral-800 md:block" />
+
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
+          {experiences.map((experience, index) => (
+            <div key={experience.organization + experience.period} className="group relative">
+              {/* Le filet vertical du mobile, sauf sous le dernier élément. */}
+              {index < experiences.length - 1 && (
+                <div className="absolute bottom-[-40px] left-[3.5px] top-[9px] z-0 w-px bg-neutral-800 md:hidden" />
+              )}
+
+              <div className="flex flex-row items-start gap-6 md:flex-col md:gap-0">
+                <div className="relative z-10 mt-2 h-2 w-2 flex-shrink-0 rounded-full border border-neutral-600 bg-[#050505] transition-all duration-300 group-hover:scale-125 group-hover:border-white md:mb-6 md:mt-0" />
+
+                <div className="flex-1">
+                  <h4 className="text-base font-medium text-white">{experience.title}</h4>
+                  <span className="mt-0.5 block font-mono text-xs text-neutral-500">
+                    {experience.period}
+                  </span>
+                  <p className="mb-3 mt-1 text-sm font-medium text-indigo-300">
+                    {experience.organization}
+                  </p>
+                  <ul className="space-y-1.5">
+                    {experience.points.map((point) => (
+                      <li
+                        key={point}
+                        className="text-sm leading-relaxed text-neutral-500 before:mr-2 before:text-neutral-700 before:content-['—']"
+                      >
+                        {point}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </motion.div>
   );
 }
-

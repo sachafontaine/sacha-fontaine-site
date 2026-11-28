@@ -33,6 +33,10 @@ const translations = {
     "hero.seeProjects": "Voir mes projets",
     "hero.contactMe": "Me contacter",
     "hero.downloadCV": "Voir mon CV",
+    "hero.stack": "Stack principale",
+    "about.title": "À propos",
+    "about.years": "Ans d’expérience",
+    "about.location": "Annecy, France",
     
     // Experiences
     "exp.title": "Expériences",
@@ -163,6 +167,10 @@ const translations = {
     "hero.seeProjects": "View my projects",
     "hero.contactMe": "Contact me",
     "hero.downloadCV": "See my CV",
+    "hero.stack": "Core stack",
+    "about.title": "About",
+    "about.years": "Years exp.",
+    "about.location": "Annecy, France",
     
     // Experiences
     "exp.title": "Experiences",
@@ -254,7 +262,7 @@ const translations = {
     "hobbies.running.title": "Running, trail & outdoor",
     "hobbies.running.desc": "I’m part of an athletics club and train on a daily basis. These disciplines directly influence how I build products: long-term progress, method, consistency, and vision.",
     "hobbies.ai.title": "Entrepreneurship",
-    "hobbies.ai.desc": "I am also the co-founder of a swimwear brand (Mouiller le maillot)born from a concrete need, launched through crowdfunding and grown over several years. A real-world playground for product, marketing and execution.",
+    "hobbies.ai.desc": "I am also the co-founder of a swimwear brand (Mouiller le maillot) born from a concrete need, launched through crowdfunding and grown over several years. A real-world playground for product, marketing and execution.",
     
     // Contact
     "contact.title": "Let's work together",

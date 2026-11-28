@@ -2,23 +2,96 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * Le vocabulaire visuel vient de la maquette aura.build, relevée le 2026-11-28
+ * dans l'ancien `public/index.html`. Cinq classes, et rien d'autre : le reste
+ * de la page est du Tailwind standard.
+ */
+
 @layer base {
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 7rem; /* la navigation flotte au-dessus du contenu */
   }
-  
+
   body {
-    @apply transition-colors duration-200;
+    @apply bg-[#050505] text-neutral-400 antialiased;
   }
 
-  /* Dark mode (default) */
-  html.dark body {
-    @apply bg-gray-950 text-gray-100;
+  ::selection {
+    @apply bg-indigo-500/20 text-indigo-200;
   }
 
-  /* Light mode */
-  html.light body {
-    @apply bg-gray-50 text-gray-900;
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #050505;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #262626;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #404040;
   }
 }
 
+@layer components {
+  /* Le panneau translucide qui porte presque tout le site. */
+  .glass-card {
+    background: rgba(20, 20, 20, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  /* Le dégradé des grands titres : blanc en haut à gauche, gris en bas à droite. */
+  .text-gradient {
+    background: linear-gradient(to bottom right, #ffffff 30%, #a5a5a5 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* Les deux halos très dilués du fond de page. */
+  .mesh-gradient {
+    background:
+      radial-gradient(circle at 50% 0%, rgba(120, 119, 198, 0.1), transparent 40%),
+      radial-gradient(circle at 0% 50%, rgba(56, 189, 248, 0.05), transparent 40%);
+  }
+
+  /* Le quadrillage de 40 px du pied de page. */
+  .bg-grid {
+    background-size: 40px 40px;
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  }
+}
+
+/*
+ * La bordure qui tourne autour du bouton de contact. C'est la seule animation
+ * en boucle du site, et elle s'arrête si la personne demande moins de mouvement.
+ */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 3s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-spin-slow {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
