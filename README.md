@@ -2,6 +2,15 @@
 
 Site one-page personnel créé avec Next.js, TypeScript et Tailwind CSS.
 
+## ⚠️ Ce qui est réellement servi
+
+La page en ligne est la page statique **`public/index.html`** (export aura.build).
+`middleware.ts` la sert à la racine et redirige tout autre chemin vers `/`.
+
+L'application Next.js (`app/page.tsx` + `components/`) est toujours dans le dépôt
+mais **n'est pas atteignable** tant que ce middleware est en place. Pour y
+revenir : supprimer `middleware.ts`.
+
 ## 🚀 Démarrage
 
 1. Installer les dépendances :
@@ -62,7 +71,7 @@ Dans `components/Hero.tsx`, cherchez le badge "Disponible pour de nouvelles miss
 
 ## ✉️ Formulaire de contact
 
-Le formulaire envoie désormais les messages via l'API [Resend](https://resend.com/). Ajoutez les variables d'environnement suivantes avant de lancer le site :
+La route `app/api/contact/route.ts` envoie les messages via l'API [Resend](https://resend.com/). Elle n'est **appelée par aucune page aujourd'hui** : la page servie et `components/Contact.tsx` passent tous deux par un lien `mailto:`. Ajoutez les variables d'environnement suivantes avant de lancer le site :
 
 ```bash
 RESEND_API_KEY=VotreCléResend
@@ -76,3 +85,23 @@ Tous les champs sont requis et un captcha simple (addition) limite le spam. Les 
 - Le site est optimisé pour mobile (mobile-first).
 - Toutes les animations sont subtiles et utilisent Framer Motion.
 
+## ▲ Déploiement (Vercel)
+
+Rien à configurer côté dépôt : Vercel détecte Next.js et lance `next build`.
+Pas de `vercel.json`, les réglages par défaut sont les bons.
+
+Pour brancher le dépôt la première fois :
+
+1. [vercel.com](https://vercel.com) → **Add New… → Project** → importer
+   `sachafontaine/sacha-fontaine-site`.
+2. Framework **Next.js**, commande de build et dossier de sortie : laisser tels quels.
+3. Variables d'environnement : **aucune n'est nécessaire** pour la page actuelle.
+   Voir `.env.example` si la route `/api/contact` est remise en service.
+4. Déployer. Ensuite chaque push sur `main` redéploie la production, et chaque
+   branche obtient sa preview.
+
+Vérification locale de ce que Vercel exécutera :
+
+```bash
+npm ci && npm run build && npm start
+```
