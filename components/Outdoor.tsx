@@ -48,7 +48,7 @@ export default function Outdoor() {
            * le bas sur un petit écran, par la gauche dès que le texte passe à
            * côté. Le voile s'éclaircit au survol.
            */}
-          <div className="pointer-events-none absolute inset-0 bg-[#050505]/35 transition-colors duration-700 group-hover:bg-[#050505]/15" />
+          <div className="pointer-events-none absolute inset-0 bg-[#050505]/20 transition-colors duration-700 group-hover:bg-[#050505]/5" />
           <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0b0b0d] via-[#0b0b0d]/20 to-transparent lg:bg-gradient-to-r lg:from-[#0b0b0d] lg:via-[#0b0b0d]/10 lg:to-transparent" />
 
           <a

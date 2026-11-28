@@ -75,10 +75,10 @@ const translations = {
     "projects.search.point2": "Le plan s’adapte : charge, progression et récupération, semaine après semaine.",
     "projects.search.point3": "Vision long terme, à la croisée du produit, de la data, de l’IA et des sports d’endurance.",
     "projects.dashboard.name": "Freelance — SaaS & MVP",
-    "projects.dashboard.type": "Freelance",
-    "projects.dashboard.point1": "Construction de MVP SaaS, de l’idée à la mise en production.",
+    "projects.dashboard.type": "Référence passée",
+    "projects.dashboard.point1": "MVP SaaS construits de l’idée à la mise en production.",
     "projects.dashboard.point2": "Applications web, outils internes et automatisations.",
-    "projects.dashboard.point3": "Du projet d’un week-end à la mission qui dure des mois.",
+    "projects.dashboard.point3": "Du projet d’un week-end à la mission qui a duré des mois.",
     
     // Project details
     "projects.detail.client": "Client",
@@ -98,8 +98,7 @@ const translations = {
     "projects.dashboard.client": "Clients",
     "projects.dashboard.company": "Freelance",
     "projects.dashboard.year": "2019 — Maintenant",
-    "projects.dashboard.description": "Depuis 2019, j’accompagne des startups et des petites structures sur la construction de leur produit : MVP SaaS, applications web, outils internes. Une trentaine de projets, menés de l’idée à la mise en production.",
-    "projects.dashboard.cta": "En discuter",
+    "projects.dashboard.description": "Entre 2019 et 2024, j’ai accompagné des startups et des petites structures sur la construction de leur produit : MVP SaaS, applications web, outils internes. Une trentaine de projets, menés de l’idée à la mise en production.",
 
     "projects.chatbot.client": "Startup SaaS",
     "projects.chatbot.company": "Startup SaaS",
@@ -227,10 +226,10 @@ const translations = {
     "projects.search.point2": "The plan adapts: load, progression and recovery, week after week.",
     "projects.search.point3": "Long-term approach at the intersection of product, data, AI and endurance sports.",
     "projects.dashboard.name": "Freelance — SaaS & MVPs",
-    "projects.dashboard.type": "Client work",
-    "projects.dashboard.point1": "Building SaaS MVPs, from idea to production.",
+    "projects.dashboard.type": "Past work",
+    "projects.dashboard.point1": "SaaS MVPs built from idea to production.",
     "projects.dashboard.point2": "Web applications, internal tools and automations.",
-    "projects.dashboard.point3": "From a weekend project to a mission that runs for months.",
+    "projects.dashboard.point3": "From a weekend project to a mission that ran for months.",
     
     // Project details
     "projects.detail.client": "Client",
@@ -250,8 +249,7 @@ const translations = {
     "projects.dashboard.client": "Clients",
     "projects.dashboard.company": "Freelance",
     "projects.dashboard.year": "2019 – Present",
-    "projects.dashboard.description": "Since 2019, I have helped startups and small teams build their product: SaaS MVPs, web applications, internal tools. Thirty-odd projects, taken from idea to production.",
-    "projects.dashboard.cta": "Ask me about it",
+    "projects.dashboard.description": "Between 2019 and 2024, I helped startups and small teams build their product: SaaS MVPs, web applications, internal tools. Thirty-odd projects, taken from idea to production.",
     
     "projects.chatbot.client": "SaaS Startup",
     "projects.chatbot.company": "SaaS Startup",

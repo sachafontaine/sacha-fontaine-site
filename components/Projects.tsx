@@ -13,7 +13,7 @@ interface Project {
   type: string;
   points: string[];
   description: string;
-  cta: string;
+  cta?: string;
   image?: string;
 }
 
@@ -42,7 +42,7 @@ function getProjects(t: (key: string) => string): Project[] {
         t("projects.dashboard.point3"),
       ],
       description: t("projects.dashboard.description"),
-      cta: t("projects.dashboard.cta"),
+      // Pas d'appel à l'action : c'est une référence, pas une offre.
       image: "/images/mouillerlemaillot.png",
     },
   ];
@@ -88,15 +88,17 @@ export default function Projects() {
                 ))}
               </ul>
 
-              <div>
-                <a
-                  href="#contact"
-                  className="inline-flex items-center gap-2 border-b border-white/30 pb-0.5 text-sm text-white transition-colors hover:border-white"
-                >
-                  {project.cta}
-                  <ArrowUpRight size={16} strokeWidth={1.5} />
-                </a>
-              </div>
+              {project.cta && (
+                <div>
+                  <a
+                    href="#contact"
+                    className="inline-flex items-center gap-2 border-b border-white/30 pb-0.5 text-sm text-white transition-colors hover:border-white"
+                  >
+                    {project.cta}
+                    <ArrowUpRight size={16} strokeWidth={1.5} />
+                  </a>
+                </div>
+              )}
             </div>
 
             <div className="flex min-w-0 justify-center lg:justify-end">
